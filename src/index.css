@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border-soft;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-main font-sans;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-sm border border-gray-200/60 rounded-2xl shadow-sm hover:shadow-lg hover:border-accent-main/20 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent-main to-accent-glow hover:from-accent-glow hover:to-[#5C1622] text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-xl hover:shadow-accent-main/30 hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-white/80 backdrop-blur-sm hover:bg-white text-text-main font-medium px-6 py-3 rounded-xl border border-accent-main/20 hover:border-accent-main/40 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  /* Royal Maroon Navigation */
+  .royal-nav {
+    background: linear-gradient(135deg, #FDF2F4 0%, #FAEAED 40%, #F5E0E3 100%);
+    border-bottom: 2.5px solid rgba(122, 30, 44, 0.2);
+    box-shadow:
+      0 1px 3px rgba(122, 30, 44, 0.06),
+      0 4px 12px rgba(122, 30, 44, 0.04);
+    backdrop-filter: blur(20px);
+  }
+
+  .royal-btn-outline {
+    @apply font-medium rounded-full border-2 border-accent-main/25 text-accent-main transition-all duration-200;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .royal-btn-outline:hover {
+    @apply bg-accent-main text-white border-accent-main shadow-md;
+    box-shadow: 0 4px 12px rgba(122, 30, 44, 0.25);
+  }
+
+  .gradient-bg {
+    background:
+      radial-gradient(circle at top left, rgba(122, 30, 44, 0.06), transparent 40%),
+      radial-gradient(circle at bottom right, rgba(176, 58, 72, 0.05), transparent 40%),
+      radial-gradient(circle at top right, rgba(215, 122, 134, 0.04), transparent 50%),
+      #FDF8F9;
+  }
+
+  /* Risk gradient bar — Sarvam continuous-transition principle */
+  .risk-gradient {
+    background: linear-gradient(90deg, #10B981 0%, #F59E0B 50%, #EF4444 100%);
+  }
+
+  /* Flowing gradient shapes - Sarvam inspired */
+  .gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .gradient-blob-1 {
+    top: -10%;
+    left: -5%;
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(circle, rgba(122, 30, 44, 0.15), transparent 70%);
+  }
+
+  .gradient-blob-2 {
+    bottom: -10%;
+    right: -5%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(176, 58, 72, 0.12), transparent 70%);
+  }
+
+  .gradient-blob-3 {
+    top: 30%;
+    right: 10%;
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle, rgba(215, 122, 134, 0.1), transparent 70%);
+  }
+
+  /* Subtle grain overlay — Sarvam-inspired tactile texture */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-light via-accent-glow to-accent-main bg-clip-text text-transparent;
+  }
+
+  /* Display font — Sarvam-inspired wider letterforms for headings */
+  .font-display {
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
